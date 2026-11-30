@@ -134,5 +134,9 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 
 ### Demo và đóng góp
 
-* **Thực hiện & Đóng góp:** Nguyễn Hữu Đặng (`2A202603300`) — Thiết kế kịch bản & tiêu chí kiểm chứng, xây dựng pipeline `B/run_track_b.py` (tạo kho 200 ảnh, chạy Baseline, CLIP ViT-B/32 Prompt Ensembling và Ablation Single Prompt), xuất contact sheet, kiểm chứng thủ công 100% ảnh Top-10 và viết báo cáo phân tích lỗi.
+* **Thành viên & Phân công đóng góp:**
+  * `2A202603300` — **Nguyễn Hữu Đăng:** Thiết kế kịch bản & tiêu chí kiểm chứng (`submission.json`), xây dựng pipeline `B/run_track_b.py` (tạo kho 200 ảnh, Baseline & CLIP ViT-B/32).
+  * `2A202603314` — **Bạch Đăng Ngọc Tuấn:** Kiểm tra quyền sử dụng dữ liệu, hoàn thiện `data_manifest.csv` và kiểm chứng chất lượng ảnh đối chứng.
+  * `2A202603306` — **Vũ Hữu Hưng:** Chạy thực nghiệm mở rộng Ablation Study (Single Prompt vs Prompt Ensembling) và phân tích ca lỗi (`000000540280`, `000000339823`).
+  * `2A202603252` — **Phan Đình Giáp:** Tổng hợp báo cáo kỹ thuật (`README.md`), thiết kế bộ 5 slide thuyết minh (`slides.md` / `slides.pdf`) và chuẩn bị demo.
 * **Phần thử thách bổ sung (+15đ):** Thực hiện Ablation Study so sánh **Single Prompt** vs **Prompt Ensembling (3 prompts)** tại `B/evidence/contact_sheet_ablation_single.png` và `B/evidence/run_results.json`. Prompt Ensembling giúp tăng điểm tương đồng trung bình (Rank #1 tăng từ `0.3157` lên `0.3337`) và phát hiện được cả trường hợp người đi bộ cầm ô ở khoảng cách xa góc chụp từ trên cao (`000000045596`, Rank #9) mà Single Prompt bỏ lỡ (Single Prompt lấy nhầm `000000577932` không rõ ô).
