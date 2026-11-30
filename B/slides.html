@@ -504,7 +504,7 @@ td {
 <div class="card">
 <h3 id="kho-d%E1%BB%AF-li%E1%BB%87u--quy-t%E1%BA%AFc">Kho dữ liệu &amp; Quy tắc</h3>
 <ul>
-<li data-marpit-fragment="1"><strong>Pool cố định (<code>seed=16</code>):</strong> 200 ảnh từ COCO 2017 val <em>(60 umbrella, 60 street distractors, 80 random)</em>.</li>
+<li data-marpit-fragment="1"><strong>Pool cố định (<code>seed=16</code>):</strong> 200 ảnh COCO 2017 val — gồm <strong>18 ảnh <code>True</code> (9.0%)</strong> và <strong>182 ảnh <code>False</code> (91.0%)</strong> <em>(61 umbrella, 65 street, 74 random)</em>.</li>
 <li data-marpit-fragment="2"><strong>Quyền sử dụng:</strong> <code>COCO-Terms-Flickr</code> (<code>allowed</code>, đầy đủ SHA-256 trong <code>data_manifest.csv</code>).</li>
 <li data-marpit-fragment="3"><strong>Verification Rule (<code>K=10</code>):</strong> Có ít nhất 1 người đi bộ/đứng <strong>ngoài đường phố/vỉa hè</strong> đang cầm hoặc che <strong>ô đang mở</strong> <em>(loại trừ ô bãi biển, ô studio, trong nhà)</em>.</li>
 </ul>
@@ -763,45 +763,45 @@ td {
 <h2 id="2-k%E1%BA%BFt-qu%E1%BA%A3-%C4%91%E1%BB%91i-ch%E1%BB%A9ng--ablation-study">2. Kết quả Đối chứng &amp; Ablation Study</h2>
 <div class="kpi-row">
   <div class="kpi">
-    <div class="num">40%</div>
-    <div class="label"><b>Baseline (4/10)</b><br />Metadata Filtering</div>
+    <div class="num">40% <span>/ 22.2%</span></div>
+    <div class="label"><b>Baseline (4/10 | 4/18)</b><br />Precision@10 / Recall@10</div>
   </div>
   <div class="kpi win">
-    <div class="num">80%</div>
-    <div class="label"><b>Proposed (8/10)</b><br />CLIP Prompt Ensembling (+40%)</div>
+    <div class="num">80% <span>/ 44.4%</span></div>
+    <div class="label"><b>Proposed (8/10 | 8/18)</b><br />Precision@10 / Recall@10</div>
   </div>
   <div class="kpi">
-    <div class="num">70%</div>
-    <div class="label"><b>Ablation (7/10)</b><br />CLIP Single Prompt</div>
+    <div class="num">70% <span>/ 38.9%</span></div>
+    <div class="label"><b>Ablation (7/10 | 7/18)</b><br />Precision@10 / Recall@10</div>
   </div>
 </div>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">Phương pháp</th>
-<th style="text-align:center">Đúng / K</th>
 <th style="text-align:center">Precision@10</th>
+<th style="text-align:center">Recall@10 <em>(trên 18 True)</em></th>
 <th style="text-align:left">Nhận xét chính</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Baseline</strong> (<code>person</code> &amp; <code>umbrella</code>, <code>seed=42</code>)</td>
-<td style="text-align:center">4 / 10</td>
-<td style="text-align:center"><strong>40.0%</strong> <em>(5-seed: 44.0% ± 11.4%)</em></td>
-<td style="text-align:left">Nhiều nhiễu: thuyền sông, khán đài, xe hàng</td>
+<td style="text-align:center"><strong>40.0%</strong> <em>(4/10)</em></td>
+<td style="text-align:center"><strong>22.2%</strong> <em>(4/18)</em></td>
+<td style="text-align:left">TB 5-seed: 44.0% / Recall 24.4%</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>CLIP Single Prompt</strong> <em>(Ablation)</em></td>
-<td style="text-align:center">7 / 10</td>
-<td style="text-align:center"><strong>70.0%</strong></td>
-<td style="text-align:left">Bỏ sót ca người đi bộ ở xa (<code>000000045596</code>)</td>
+<td style="text-align:center"><strong>70.0%</strong> <em>(7/10)</em></td>
+<td style="text-align:center"><strong>38.9%</strong> <em>(7/18)</em></td>
+<td style="text-align:left">Sót ca góc cao (<code>000000045596</code>)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>CLIP Prompt Ensembling</strong> <em>(Proposed)</em></td>
-<td style="text-align:center"><strong>8 / 10</strong></td>
-<td style="text-align:center"><strong>80.0%</strong></td>
-<td style="text-align:left"><strong>Gấp 2x Baseline</strong>, tìm được cả ca góc chụp từ xa</td>
+<td style="text-align:center"><strong>80.0%</strong> <em>(8/10)</em></td>
+<td style="text-align:center"><strong>44.4%</strong> <em>(8/18)</em></td>
+<td style="text-align:left"><strong>Gấp ~2x Baseline</strong> cả Precision &amp; Recall</td>
 </tr>
 </tbody>
 </table>

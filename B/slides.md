@@ -150,7 +150,7 @@ style: |
 <div class="card">
 
 ### Kho dữ liệu & Quy tắc
-* **Pool cố định (`seed=16`):** 200 ảnh từ COCO 2017 val *(60 umbrella, 60 street distractors, 80 random)*.
+* **Pool cố định (`seed=16`):** 200 ảnh COCO 2017 val — gồm **18 ảnh `True` (9.0%)** và **182 ảnh `False` (91.0%)** *(61 umbrella, 65 street, 74 random)*.
 * **Quyền sử dụng:** `COCO-Terms-Flickr` (`allowed`, đầy đủ SHA-256 trong `data_manifest.csv`).
 * **Verification Rule (`K=10`):** Có ít nhất 1 người đi bộ/đứng **ngoài đường phố/vỉa hè** đang cầm hoặc che **ô đang mở** *(loại trừ ô bãi biển, ô studio, trong nhà)*.
 
@@ -173,24 +173,24 @@ style: |
 
 <div class="kpi-row">
   <div class="kpi">
-    <div class="num" style="color:#64748b">40%</div>
-    <div class="label"><b>Baseline (4/10)</b><br>Metadata Filtering</div>
+    <div class="num" style="color:#64748b">40% <span style="font-size:20px">/ 22.2%</span></div>
+    <div class="label"><b>Baseline (4/10 | 4/18)</b><br>Precision@10 / Recall@10</div>
   </div>
   <div class="kpi win">
-    <div class="num">80%</div>
-    <div class="label"><b>Proposed (8/10)</b><br>CLIP Prompt Ensembling (+40%)</div>
+    <div class="num">80% <span style="font-size:20px">/ 44.4%</span></div>
+    <div class="label"><b>Proposed (8/10 | 8/18)</b><br>Precision@10 / Recall@10</div>
   </div>
   <div class="kpi">
-    <div class="num" style="color:#0f766e">70%</div>
-    <div class="label"><b>Ablation (7/10)</b><br>CLIP Single Prompt</div>
+    <div class="num" style="color:#0f766e">70% <span style="font-size:20px">/ 38.9%</span></div>
+    <div class="label"><b>Ablation (7/10 | 7/18)</b><br>Precision@10 / Recall@10</div>
   </div>
 </div>
 
-| Phương pháp | Đúng / K | Precision@10 | Nhận xét chính |
+| Phương pháp | Precision@10 | Recall@10 *(trên 18 True)* | Nhận xét chính |
 | :--- | :---: | :---: | :--- |
-| **Baseline** (`person` & `umbrella`, `seed=42`) | 4 / 10 | **40.0%** *(5-seed: 44.0% ± 11.4%)* | Nhiều nhiễu: thuyền sông, khán đài, xe hàng |
-| **CLIP Single Prompt** *(Ablation)* | 7 / 10 | **70.0%** | Bỏ sót ca người đi bộ ở xa (`000000045596`) |
-| **CLIP Prompt Ensembling** *(Proposed)* | **8 / 10** | **80.0%** | **Gấp 2x Baseline**, tìm được cả ca góc chụp từ xa |
+| **Baseline** (`person` & `umbrella`, `seed=42`) | **40.0%** *(4/10)* | **22.2%** *(4/18)* | TB 5-seed: 44.0% / Recall 24.4% |
+| **CLIP Single Prompt** *(Ablation)* | **70.0%** *(7/10)* | **38.9%** *(7/18)* | Sót ca góc cao (`000000045596`) |
+| **CLIP Prompt Ensembling** *(Proposed)* | **80.0%** *(8/10)* | **44.4%** *(8/18)* | **Gấp ~2x Baseline** cả Precision & Recall |
 
 ---
 
