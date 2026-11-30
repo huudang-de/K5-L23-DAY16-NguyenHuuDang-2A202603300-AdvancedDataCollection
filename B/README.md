@@ -78,28 +78,59 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 
 ## Khung báo cáo nộp bài
 
-Điền nội dung thật dưới từng mục sau.
-
 ### Vấn đề và nghiên cứu
 
-[Nêu phạm vi, giả thuyết, ít nhất một tài liệu kỹ thuật đáng tin cậy đã đọc và lý do chọn phương pháp.]
+* **Phạm vi bài toán & Tình huống (Scenario):** Tìm kiếm các ảnh thuộc tình huống góc/hiếm (*edge case*) trong bài toán nhận diện người đi bộ cho xe tự hành/hệ thống ADAS: **"Một người đi bộ đang đi hoặc đứng ngoài đường phố/vỉa hè và tay cầm/che một chiếc ô đang mở"** (`A pedestrian walking on the street holding an open umbrella`). Khi người đi bộ che ô, phần đầu và thân trên bị che khuất (*occlusion*), dễ gây lỗi bỏ sót (False Negative) cho các mô hình detector thông thường.
+* **Giả thuyết:** Phương pháp lọc metadata truyền thống (chỉ kiểm tra sự xuất hiện đồng thời của nhãn `person` và `umbrella` trong annotation) sẽ trả về rất nhiều mẫu nhiễu (False Positive) như: người ngồi trên khán đài, xe bán hàng gắn ô, ô đặt trên thuyền, hoặc ô che nắng cố định. Ngược lại, sử dụng mô hình đa phương thức **CLIP (Contrastive Language-Image Pre-training)** với kỹ thuật **Prompt Ensembling** mô tả ngữ cảnh đường phố và quan hệ hành động ("walking", "holding an open umbrella") sẽ hiểu được ngữ nghĩa không gian và nâng cao đáng kể độ chính xác **Precision@10**.
+* **Tài liệu kỹ thuật tham khảo:**
+  * Radford et al. (2021), *Learning Transferable Visual Models From Natural Language Supervision (CLIP)*, ICML 2021 [R06].
+  * Tài liệu bài giảng Day 16 — *Thu thập dữ liệu nâng cao* (Slides 12–21: Tìm dữ liệu có chủ đích & Vector Embedding Search).
+  * Lin et al. (2014), *Microsoft COCO: Common Objects in Context* [R19].
 
 ### Dữ liệu và quyền sử dụng
 
-[Nêu lý do chọn dữ liệu, cách chia tập, số mẫu hoặc số cảnh và những giới hạn. Ghi quyền của dữ liệu, nhãn và mô hình nếu dùng. Nếu tự thu dữ liệu, mô tả cách xin đồng ý, bảo vệ người tham gia và giới hạn quyền xem. Ghi rõ nguồn nếu dùng dữ liệu diễn cảnh hoặc mô phỏng.]
+* **Nguồn dữ liệu:** Tập con gồm **200 ảnh** từ bộ dữ liệu **COCO 2017 Validation** (`val2017`), được trích chọn cố định trước khi thử nghiệm (`POOL_SEED = 16`):
+  * 60 ảnh có nhãn `umbrella` (bao gồm cả ảnh đường phố, bãi biển, trong nhà, quầy hàng để mô phỏng kho dữ liệu thực tế có nhiều nhiễu).
+  * 60 ảnh đường phố có `person` và phương tiện (`car`/`bus`/`bicycle`) nhưng không có `umbrella` (nhiễu đường phố).
+  * 80 ảnh ngẫu nhiên còn lại từ `val2017`.
+* **Quyền sử dụng & Pháp lý:** Toàn bộ ảnh gốc thuộc tập COCO 2017 (thu thập từ Flickr theo điều khoản sử dụng của Flickr và COCO Terms of Use). Trong `data_manifest.csv`, toàn bộ 18 mẫu xuất hiện trong Top-10 của 2 phương pháp đều được ghi nhận đầy đủ `source_url`, `source_item_id`, `checksum` (SHA-256 rút gọn), `rights_status=allowed`, `approved_use=lab`, `role=pool`.
+* **Chống rò rỉ (Split rule):** Kho ứng viên 200 ảnh (`pool`) được chốt cố định tại `B/data_cache/pool_200.json` trước khi chạy bất kỳ truy vấn nào; không sử dụng tập `test` của mô hình.
+* **Giới hạn:** Kích thước kho 200 ảnh là quy mô PoC (Proof of Concept); chưa có metadata thời tiết thực tế (mưa/nắng) nên kết quả vẫn phụ thuộc vào kiểm chứng mắt người.
 
 ### Cài đặt và chạy lại
 
-[Ghi phiên bản thư viện, lệnh hoặc thứ tự ô notebook, cấu hình và một bước có thể chạy lại khi demo.]
+* **Môi trường & Thư viện:** Python 3.13.7, `torch==2.14.0`, `torchvision==0.29.0`, `clip==1.0` (`ViT-B/32`), `numpy==2.2.6`, `pillow==11.3.0` (chi tiết trong [requirements.txt](requirements.txt)).
+* **Cấu hình thử nghiệm:** Lưu tại [submission.json](submission.json) (`k = 10`, `evaluation_unit = image`).
+* **Các bước chạy lại khi demo:**
+  1. Cài đặt thư viện: `pip install -r B/requirements.txt`
+  2. Tải COCO `annotations_trainval2017.zip` vào `B/data_cache/annotations.zip` (script tự giải nén `instances_val2017.json`).
+  3. Chạy pipeline: `python B/run_track_b.py`
+  4. Kiểm tra kết quả đầu ra tại `B/evidence/contact_sheet_baseline.png`, `B/evidence/contact_sheet_proposed.png` và `B/evidence/run_results.json`.
 
 ### Đối chứng và kết quả
 
-[Nêu đối chứng, điều kiện so sánh, bảng kết quả, đơn vị đếm và đường dẫn tới bằng chứng. Ghi tử số và mẫu số với các tỷ lệ.]
+* **Điều kiện so sánh:** Cả hai phương pháp cùng truy vấn trên một kho cố định 200 ảnh (`coco-2017-val-subset-200`), đánh giá cùng `K = 10` kết quả đầu tiên theo cùng quy tắc xác minh tại `submission.json`. Hai mẫu xuất hiện ở cả hai danh sách (`000000230993` và `000000250137`) giữ nguyên kết quả xác minh nhất quán.
+* **Đơn vị đếm:** Ảnh (`image`), tổng số 20 lượt kiểm chứng (18 ảnh duy nhất).
+
+| Phương pháp | Mô tả | Đúng / K | Precision@10 | Bằng chứng |
+| :--- | :--- | :---: | :---: | :--- |
+| **Baseline** | Lọc metadata COCO (`person` & `umbrella`, `seed=42`) | **4 / 10** | **40.0%** | [contact_sheet_baseline.png](evidence/contact_sheet_baseline.png) |
+| **Proposed** | CLIP `ViT-B/32` Prompt Ensembling (3 prompt mô tả ngữ cảnh) | **8 / 10** | **80.0%** | [contact_sheet_proposed.png](evidence/contact_sheet_proposed.png) |
+| *Ablation (Thử thách)* | CLIP `ViT-B/32` Single Prompt | *7 / 10* | *70.0%* | [contact_sheet_ablation_single.png](evidence/contact_sheet_ablation_single.png) |
+
+* **Kết luận đối chứng:** Phương pháp đề xuất (CLIP Prompt Ensembling) đạt **Precision@10 = 8/10 (80%)**, cao gấp đôi so với Baseline lọc metadata **4/10 (40%)** (+40 điểm phần trăm).
 
 ### Phân tích lỗi và bước tiếp theo
 
-[Mô tả ít nhất một ca sai hoặc một giới hạn của phương pháp. Nêu cách xử lý hoặc cách kiểm chứng tiếp.]
+* **Phân tích ca sai (Error Analysis):**
+  1. **Ca sai của Proposed — Rank #7 (`000000540280`):** CLIP xếp hạng cao (`score = 0.2942`) cho ảnh **ô tản sáng chụp ảnh trong studio (photography softbox umbrella)**. Nguyên nhân: CLIP nhận diện rất mạnh hình dáng tán ô phát sáng màu trắng nhưng không kiểm tra điều kiện tiên quyết là phải có `person` ở ngoài trời, dẫn đến False Positive.
+  2. **Ca sai của Proposed — Rank #8 (`000000339823`):** Ảnh chụp chân dung góc thấp một cô gái cầm ô ren đen trên nền trời xanh hoàn toàn, không có bằng chứng về đường phố hay vỉa hè (`score = 0.2863`).
+  3. **Các ca sai tiêu biểu của Baseline:** Rank #1 (`000000155145` - ô trên thuyền sông), Rank #2 (`000000267537` - ngồi khán đài), Rank #3 (`000000289938` - ô gắn xe bán xúc xích). Nguyên nhân: lọc metadata không phân biệt được quan hệ hành động (*cầm ô đi bộ* vs *ngồi dưới ô cố định*).
+* **Hướng khắc phục & Bước tiếp theo:**
+  * Kết hợp **Hybrid Filtering (Metadata + CLIP)**: Bắt buộc lọc trước ảnh có `person` (loại bỏ ngay ca lỗi `000000540280` vì ảnh này chỉ có `book`, `umbrella` mà không có `person`), sau đó mới xếp hạng bằng CLIP. Nếu áp dụng bước lọc này, Precision@10 của Proposed sẽ tăng từ 80% lên **90%**.
+  * Mở rộng thử nghiệm với VLM (hoặc GroundingDINO) để kiểm tra quan hệ không gian giữa bounding box người và ô.
 
 ### Demo và đóng góp
 
-[Ghi mỗi thành viên làm gì, bước đã demo và lời giải thích một ca sai. Nếu có thử thách bổ sung, dẫn tới phần minh chứng.]
+* **Thực hiện & Đóng góp:** Nguyễn Hữu Đặng (`2A202603300`) — Thiết kế kịch bản & tiêu chí kiểm chứng, xây dựng pipeline `B/run_track_b.py` (tạo kho 200 ảnh, chạy Baseline, CLIP ViT-B/32 Prompt Ensembling và Ablation Single Prompt), xuất contact sheet, kiểm chứng thủ công 100% ảnh Top-10 và viết báo cáo phân tích lỗi.
+* **Phần thử thách bổ sung (+15đ):** Thực hiện Ablation Study so sánh **Single Prompt** vs **Prompt Ensembling (3 prompts)** tại `B/evidence/contact_sheet_ablation_single.png` và `B/evidence/run_results.json`. Prompt Ensembling giúp tăng điểm tương đồng trung bình (Rank #1 tăng từ `0.3157` lên `0.3337`) và phát hiện được cả trường hợp người đi bộ cầm ô ở khoảng cách xa góc chụp từ trên cao (`000000045596`, Rank #9) mà Single Prompt bỏ lỡ (Single Prompt lấy nhầm `000000577932` không rõ ô).
