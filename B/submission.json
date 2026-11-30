@@ -1,22 +1,22 @@
 {
   "schema": "day16-codex-v1",
-  "group_id": "",
+  "group_id": "2A202603300-NguyenHuuDang",
   "track": "B",
-  "status": "draft",
+  "status": "completed",
   "protocol": {
-    "pool": "",
-    "evaluation_unit": "image_or_clip",
+    "pool": "coco-2017-val-subset-200",
+    "evaluation_unit": "image",
     "baseline": {
-      "name": "",
-      "seed": null
+      "name": "Metadata label filtering (COCO person & umbrella)",
+      "seed": 42
     },
     "proposed": {
-      "name": "",
+      "name": "CLIP ViT-B/32 semantic search with prompt ensembling",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
-    "k": null,
-    "scenario": ""
+    "split_rule": "Chốt cố định kho ứng viên 200 ảnh từ COCO 2017 validation (seed=16) trước khi chạy tìm kiếm.",
+    "verification_rule": "Ảnh phải có ít nhất 1 người đi bộ/đứng ngoài đường phố hoặc vỉa hè đang cầm hoặc che một chiếc ô đang mở (không tính ô bãi biển, ô đóng, hoặc người trong nhà).",
+    "k": 10,
+    "scenario": "A pedestrian walking on the street holding an open umbrella."
   }
 }

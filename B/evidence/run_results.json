@@ -1,0 +1,348 @@
+{
+  "pool_size": 200,
+  "baseline": [
+    {
+      "rank": 1,
+      "sample_id": "000000155145",
+      "id": 155145,
+      "cats": [
+        "boat",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 2,
+      "sample_id": "000000267537",
+      "id": 267537,
+      "cats": [
+        "bench",
+        "person",
+        "tie",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 3,
+      "sample_id": "000000289938",
+      "id": 289938,
+      "cats": [
+        "bottle",
+        "car",
+        "handbag",
+        "hot dog",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 4,
+      "sample_id": "000000040083",
+      "id": 40083,
+      "cats": [
+        "bicycle",
+        "bottle",
+        "car",
+        "chair",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 5,
+      "sample_id": "000000255536",
+      "id": 255536,
+      "cats": [
+        "chair",
+        "motorcycle",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 6,
+      "sample_id": "000000408120",
+      "id": 408120,
+      "cats": [
+        "car",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 7,
+      "sample_id": "000000230993",
+      "id": 230993,
+      "cats": [
+        "backpack",
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 8,
+      "sample_id": "000000439715",
+      "id": 439715,
+      "cats": [
+        "horse",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 9,
+      "sample_id": "000000250137",
+      "id": 250137,
+      "cats": [
+        "cup",
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 10,
+      "sample_id": "000000179174",
+      "id": 179174,
+      "cats": [
+        "person",
+        "suitcase",
+        "umbrella"
+      ]
+    }
+  ],
+  "proposed": [
+    {
+      "rank": 1,
+      "sample_id": "000000230993",
+      "id": 230993,
+      "score": 0.3337,
+      "cats": [
+        "backpack",
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 2,
+      "sample_id": "000000232563",
+      "id": 232563,
+      "score": 0.317,
+      "cats": [
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 3,
+      "sample_id": "000000233771",
+      "id": 233771,
+      "score": 0.3036,
+      "cats": [
+        "bus",
+        "clock",
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 4,
+      "sample_id": "000000009448",
+      "id": 9448,
+      "score": 0.3028,
+      "cats": [
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 5,
+      "sample_id": "000000401446",
+      "id": 401446,
+      "score": 0.2989,
+      "cats": [
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 6,
+      "sample_id": "000000370486",
+      "id": 370486,
+      "score": 0.2943,
+      "cats": [
+        "backpack",
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 7,
+      "sample_id": "000000540280",
+      "id": 540280,
+      "score": 0.2942,
+      "cats": [
+        "book",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 8,
+      "sample_id": "000000339823",
+      "id": 339823,
+      "score": 0.2863,
+      "cats": [
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 9,
+      "sample_id": "000000045596",
+      "id": 45596,
+      "score": 0.2851,
+      "cats": [
+        "bicycle",
+        "car",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 10,
+      "sample_id": "000000250137",
+      "id": 250137,
+      "score": 0.2839,
+      "cats": [
+        "cup",
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    }
+  ],
+  "ablation_single": [
+    {
+      "rank": 1,
+      "sample_id": "000000230993",
+      "id": 230993,
+      "score": 0.3157,
+      "cats": [
+        "backpack",
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 2,
+      "sample_id": "000000232563",
+      "id": 232563,
+      "score": 0.2994,
+      "cats": [
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 3,
+      "sample_id": "000000233771",
+      "id": 233771,
+      "score": 0.2938,
+      "cats": [
+        "bus",
+        "clock",
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 4,
+      "sample_id": "000000401446",
+      "id": 401446,
+      "score": 0.2908,
+      "cats": [
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 5,
+      "sample_id": "000000370486",
+      "id": 370486,
+      "score": 0.2895,
+      "cats": [
+        "backpack",
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 6,
+      "sample_id": "000000009448",
+      "id": 9448,
+      "score": 0.2879,
+      "cats": [
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 7,
+      "sample_id": "000000250137",
+      "id": 250137,
+      "score": 0.2745,
+      "cats": [
+        "cup",
+        "handbag",
+        "person",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 8,
+      "sample_id": "000000577932",
+      "id": 577932,
+      "score": 0.2684,
+      "cats": [
+        "backpack",
+        "bicycle",
+        "car",
+        "handbag",
+        "person",
+        "traffic light",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 9,
+      "sample_id": "000000540280",
+      "id": 540280,
+      "score": 0.2681,
+      "cats": [
+        "book",
+        "umbrella"
+      ]
+    },
+    {
+      "rank": 10,
+      "sample_id": "000000339823",
+      "id": 339823,
+      "score": 0.2679,
+      "cats": [
+        "person",
+        "umbrella"
+      ]
+    }
+  ]
+}
