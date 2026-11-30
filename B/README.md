@@ -93,7 +93,9 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
   * 60 ảnh có nhãn `umbrella` (bao gồm cả ảnh đường phố, bãi biển, trong nhà, quầy hàng để mô phỏng kho dữ liệu thực tế có nhiều nhiễu).
   * 60 ảnh đường phố có `person` và phương tiện (`car`/`bus`/`bicycle`) nhưng không có `umbrella` (nhiễu đường phố).
   * 80 ảnh ngẫu nhiên còn lại từ `val2017`.
-* **Quyền sử dụng & Pháp lý:** Toàn bộ ảnh gốc thuộc tập COCO 2017 (thu thập từ Flickr theo điều khoản sử dụng của Flickr và COCO Terms of Use). Trong `data_manifest.csv`, toàn bộ 18 mẫu xuất hiện trong Top-10 của 2 phương pháp đều được ghi nhận đầy đủ `source_url`, `source_item_id`, `checksum` (SHA-256 rút gọn), `rights_status=allowed`, `approved_use=lab`, `role=pool`.
+* **Quyền sử dụng & Pháp lý (Dữ liệu & Mô hình):**
+  * *Dữ liệu:* Toàn bộ ảnh gốc thuộc tập COCO 2017 (thu thập từ Flickr theo điều khoản sử dụng của Flickr và COCO Terms of Use). Trong `data_manifest.csv`, toàn bộ 18 mẫu xuất hiện trong Top-10 của 2 phương pháp đều được ghi nhận đầy đủ `source_url`, `source_item_id`, `checksum` (SHA-256 rút gọn), `rights_status=allowed`, `approved_use=lab`, `role=pool`.
+  * *Mô hình:* Sử dụng trọng số pre-trained **OpenAI CLIP (`ViT-B/32`)** phát hành theo giấy phép mã nguồn mở **MIT License**, được phép sử dụng cho mục đích nghiên cứu, học thuật và thử nghiệm PoC.
 * **Chống rò rỉ (Split rule):** Kho ứng viên 200 ảnh (`pool`) được chốt cố định tại `B/data_cache/pool_200.json` trước khi chạy bất kỳ truy vấn nào; không sử dụng tập `test` của mô hình.
 * **Giới hạn:** Kích thước kho 200 ảnh là quy mô PoC (Proof of Concept); chưa có metadata thời tiết thực tế (mưa/nắng) nên kết quả vẫn phụ thuộc vào kiểm chứng mắt người.
 
