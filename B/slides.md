@@ -134,8 +134,13 @@ style: |
 <br>
 
 **Tình huống:** *"A pedestrian walking on the street holding an open umbrella."*  
-**Nhóm thực hiện:** Nguyễn Hữu Đặng (`2A202603300`) · VinUni AI20K K5 (L2-3)  
 **Công cụ:** OpenAI CLIP (`ViT-B/32`) · COCO 2017 Validation Subset (200 ảnh)
+
+**Thành viên nhóm (VinUni AI20K K5 · L2-3):**
+* `2A202603300` — Nguyễn Hữu Đăng
+* `2A202603314` — Bạch Đăng Ngọc Tuấn
+* `2A202603306` — Vũ Hữu Hưng
+* `2A202603252` — Phan Đình Giáp
 
 ---
 
