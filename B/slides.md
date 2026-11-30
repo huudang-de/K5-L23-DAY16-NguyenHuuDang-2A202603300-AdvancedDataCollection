@@ -188,7 +188,7 @@ style: |
 
 | Phương pháp | Đúng / K | Precision@10 | Nhận xét chính |
 | :--- | :---: | :---: | :--- |
-| **Baseline** (`person` & `umbrella`) | 4 / 10 | **40.0%** | Nhiều nhiễu: thuyền sông, khán đài, xe bán hàng |
+| **Baseline** (`person` & `umbrella`, `seed=42`) | 4 / 10 | **40.0%** *(5-seed: 44.0% ± 11.4%)* | Nhiều nhiễu: thuyền sông, khán đài, xe hàng |
 | **CLIP Single Prompt** *(Ablation)* | 7 / 10 | **70.0%** | Bỏ sót ca người đi bộ ở xa (`000000045596`) |
 | **CLIP Prompt Ensembling** *(Proposed)* | **8 / 10** | **80.0%** | **Gấp 2x Baseline**, tìm được cả ca góc chụp từ xa |
 
@@ -224,9 +224,9 @@ style: |
 <div class="card-green">
 
 ### Hướng khắc phục
-* **Hybrid Filtering (Metadata + CLIP):**  
-  Lọc bắt buộc có nhãn `person` trước khi xếp hạng CLIP $\rightarrow$ Loại bỏ ngay ca lỗi `#7` (chỉ có `book`, `umbrella`), nâng Precision@10 lên **90%**.
-* **Mở rộng:** Dùng VLM / GroundingDINO kiểm tra quan hệ không gian giữa box `person` và `umbrella`.
+* **Hybrid + Negative Prompting:**  
+  Lọc điều kiện có `person` loại được ca `#7`, nhưng **Rank #11 (`000000161032`)** là người cầm ô **trong nhà** $\rightarrow$ Precision@10 vẫn **80%**. Cần thêm **Negative Prompt** (`"indoors"`, `"studio"`).
+* **Mở rộng:** Dùng VLM / GroundingDINO kiểm tra quan hệ không gian & bối cảnh đường phố.
 
 </div>
 </div>

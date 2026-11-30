@@ -120,7 +120,7 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 | **Proposed** | CLIP `ViT-B/32` Prompt Ensembling (3 prompt mô tả ngữ cảnh) | **8 / 10** | **80.0%** | [contact_sheet_proposed.png](evidence/contact_sheet_proposed.png) |
 | *Ablation (Thử thách)* | CLIP `ViT-B/32` Single Prompt | *7 / 10* | *70.0%* | [contact_sheet_ablation_single.png](evidence/contact_sheet_ablation_single.png) |
 
-* **Kết luận đối chứng:** Phương pháp đề xuất (CLIP Prompt Ensembling) đạt **Precision@10 = 8/10 (80%)**, cao gấp đôi so với Baseline lọc metadata **4/10 (40%)** (+40 điểm phần trăm).
+* **Kết luận đối chứng:** Phương pháp đề xuất (CLIP Prompt Ensembling) đạt **Precision@10 = 8/10 (80%)**, vượt trội so với Baseline lọc metadata `seed=42` (**4/10 = 40%**). Khi kiểm chứng mở rộng Baseline trên **5 seed ngẫu nhiên** (`42, 16, 100, 2026, 7`), Precision@10 của Baseline đạt trung bình **44.0% ± 11.4%** (lần lượt 40%, 50%, 30%, 40%, 60%) — khẳng định kết quả vượt trội của CLIP không đến từ may mắn chọn seed.
 
 ### Phân tích lỗi và bước tiếp theo
 
@@ -129,8 +129,8 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
   2. **Ca sai của Proposed — Rank #8 (`000000339823`):** Ảnh chụp chân dung góc thấp một cô gái cầm ô ren đen trên nền trời xanh hoàn toàn, không có bằng chứng về đường phố hay vỉa hè (`score = 0.2863`).
   3. **Các ca sai tiêu biểu của Baseline:** Rank #1 (`000000155145` - ô trên thuyền sông), Rank #2 (`000000267537` - ngồi khán đài), Rank #3 (`000000289938` - ô gắn xe bán xúc xích). Nguyên nhân: lọc metadata không phân biệt được quan hệ hành động (*cầm ô đi bộ* vs *ngồi dưới ô cố định*).
 * **Hướng khắc phục & Bước tiếp theo:**
-  * Kết hợp **Hybrid Filtering (Metadata + CLIP)**: Bắt buộc lọc trước ảnh có `person` (loại bỏ ngay ca lỗi `000000540280` vì ảnh này chỉ có `book`, `umbrella` mà không có `person`), sau đó mới xếp hạng bằng CLIP. Nếu áp dụng bước lọc này, Precision@10 của Proposed sẽ tăng từ 80% lên **90%**.
-  * Mở rộng thử nghiệm với VLM (hoặc GroundingDINO) để kiểm tra quan hệ không gian giữa bounding box người và ô.
+  * Kết hợp **Hybrid Filtering + Negative Prompting:** Lọc điều kiện có `person` (bằng detector/CLIP ở ngưỡng confidence thấp) giúp loại bỏ ngay ca lỗi `#7` (`000000540280`, không có người). Tuy nhiên, khi kiểm chứng thực tế **Rank #11 (`000000161032`)** để thế chỗ vào Top-10, ảnh này là người cầm ô **trong nhà gạch hoang** (`false`), nên Precision@10 vẫn giữ ở mức **80% (8/10)**. Do đó, cần bổ sung **Negative Prompting** (`"indoors"`, `"studio lighting"`, `"inside building"`) để đẩy các ảnh trong nhà ra khỏi Top-10.
+  * Mở rộng thử nghiệm với VLM (hoặc GroundingDINO) để kiểm tra quan hệ không gian giữa bounding box người và ô, cũng như bối cảnh ngoài trời.
 
 ### Demo và đóng góp
 

@@ -786,10 +786,10 @@ td {
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>Baseline</strong> (<code>person</code> &amp; <code>umbrella</code>)</td>
+<td style="text-align:left"><strong>Baseline</strong> (<code>person</code> &amp; <code>umbrella</code>, <code>seed=42</code>)</td>
 <td style="text-align:center">4 / 10</td>
-<td style="text-align:center"><strong>40.0%</strong></td>
-<td style="text-align:left">Nhiều nhiễu: thuyền sông, khán đài, xe bán hàng</td>
+<td style="text-align:center"><strong>40.0%</strong> <em>(5-seed: 44.0% ± 11.4%)</em></td>
+<td style="text-align:left">Nhiều nhiễu: thuyền sông, khán đài, xe hàng</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>CLIP Single Prompt</strong> <em>(Ablation)</em></td>
@@ -1310,9 +1310,9 @@ Chân dung góc thấp trên nền trời xanh thuần, thiếu bằng chứng �
 <div class="card-green">
 <h3 id="h%C6%B0%E1%BB%9Bng-kh%E1%BA%AFc-ph%E1%BB%A5c">Hướng khắc phục</h3>
 <ul>
-<li data-marpit-fragment="3"><strong>Hybrid Filtering (Metadata + CLIP):</strong><br />
-Lọc bắt buộc có nhãn <code>person</code> trước khi xếp hạng CLIP <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="2.262ex" height="1.181ex" role="img" focusable="false" viewBox="0 -511 1000 522"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="2192" d="M56 237T56 250T70 270H835Q719 357 692 493Q692 494 692 496T691 499Q691 511 708 511H711Q720 511 723 510T729 506T732 497T735 481T743 456Q765 389 816 336T935 261Q944 258 944 250Q944 244 939 241T915 231T877 212Q836 186 806 152T761 85T740 35T732 4Q730 -6 727 -8T711 -11Q691 -11 691 0Q691 7 696 25Q728 151 835 230H70Q56 237 56 250Z"></path></g></g></g></svg></mjx-container> Loại bỏ ngay ca lỗi <code>#7</code> (chỉ có <code>book</code>, <code>umbrella</code>), nâng Precision@10 lên <strong>90%</strong>.</li>
-<li data-marpit-fragment="4"><strong>Mở rộng:</strong> Dùng VLM / GroundingDINO kiểm tra quan hệ không gian giữa box <code>person</code> và <code>umbrella</code>.</li>
+<li data-marpit-fragment="3"><strong>Hybrid + Negative Prompting:</strong><br />
+Lọc điều kiện có <code>person</code> loại được ca <code>#7</code>, nhưng <strong>Rank #11 (<code>000000161032</code>)</strong> là người cầm ô <strong>trong nhà</strong> <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="2.262ex" height="1.181ex" role="img" focusable="false" viewBox="0 -511 1000 522"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="2192" d="M56 237T56 250T70 270H835Q719 357 692 493Q692 494 692 496T691 499Q691 511 708 511H711Q720 511 723 510T729 506T732 497T735 481T743 456Q765 389 816 336T935 261Q944 258 944 250Q944 244 939 241T915 231T877 212Q836 186 806 152T761 85T740 35T732 4Q730 -6 727 -8T711 -11Q691 -11 691 0Q691 7 696 25Q728 151 835 230H70Q56 237 56 250Z"></path></g></g></g></svg></mjx-container> Precision@10 vẫn <strong>80%</strong>. Cần thêm <strong>Negative Prompt</strong> (<code>&quot;indoors&quot;</code>, <code>&quot;studio&quot;</code>).</li>
+<li data-marpit-fragment="4"><strong>Mở rộng:</strong> Dùng VLM / GroundingDINO kiểm tra quan hệ không gian &amp; bối cảnh đường phố.</li>
 </ul>
 </div>
 </div>
